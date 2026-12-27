@@ -3,7 +3,13 @@
   "version": "1.0.0",
   "description": "Aplicación web de gestión de viajes compartidos para empleados por turnos",
   "main": "src/server.js",
-  "scripts": {},
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "knex migrate:latest",
+    "seed": "knex seed:run",
+    "test": "jest"
+  },
   "keywords": [
     "express",
     "sqlite",
