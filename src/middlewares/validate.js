@@ -4,6 +4,8 @@ const TURNOS_VALIDOS = ['mañana', 'tarde', 'noche'];
 const ESTADOS_VALIDOS = ['pendiente', 'aceptada', 'rechazada'];
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const FECHA_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const MAX_TEXTO = 100;
+const MAX_EMAIL = 150;
 
 function obtenerObjetoBody(req) {
   if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
@@ -56,12 +58,18 @@ function validateUsuario(req, res, next) {
 
   if (!nombre) {
     detalles.push('El campo nombre es obligatorio y debe ser texto no vacío');
+  } else if (nombre.length > MAX_TEXTO) {
+    detalles.push(`El campo nombre no puede superar los ${MAX_TEXTO} caracteres`);
   }
   if (!email || !EMAIL_REGEX.test(email)) {
     detalles.push('El campo email es obligatorio y debe tener un formato válido');
+  } else if (email.length > MAX_EMAIL) {
+    detalles.push(`El campo email no puede superar los ${MAX_EMAIL} caracteres`);
   }
   if (!zona) {
     detalles.push('El campo zona es obligatorio y debe ser texto no vacío');
+  } else if (zona.length > MAX_TEXTO) {
+    detalles.push(`El campo zona no puede superar los ${MAX_TEXTO} caracteres`);
   }
   if (!TURNOS_VALIDOS.includes(turno)) {
     detalles.push('El campo turno debe ser mañana, tarde o noche');
@@ -82,24 +90,32 @@ function validateFiltrosViajes(req, res, next) {
   const { fecha, turno, zona_origen: zonaOrigen } = req.query;
 
   if (fecha !== undefined && fecha !== '') {
-    if (!esFechaValida(String(fecha).trim())) {
+    if (typeof fecha !== 'string' || !esFechaValida(fecha.trim())) {
       detalles.push('El filtro fecha debe tener un formato válido YYYY-MM-DD');
     } else {
-      filtros.fecha = String(fecha).trim();
+      filtros.fecha = fecha.trim();
     }
   }
 
   if (turno !== undefined && turno !== '') {
-    const turnoLimpio = String(turno).trim();
-    if (!TURNOS_VALIDOS.includes(turnoLimpio)) {
+    if (typeof turno !== 'string' || !TURNOS_VALIDOS.includes(turno.trim())) {
       detalles.push('El filtro turno debe ser mañana, tarde o noche');
     } else {
-      filtros.turno = turnoLimpio;
+      filtros.turno = turno.trim();
     }
   }
 
   if (zonaOrigen !== undefined && zonaOrigen !== '') {
-    filtros.zona_origen = String(zonaOrigen).trim();
+    if (typeof zonaOrigen !== 'string') {
+      detalles.push('El filtro zona_origen debe ser texto');
+    } else {
+      const zonaLimpia = zonaOrigen.trim();
+      if (zonaLimpia.length > MAX_TEXTO) {
+        detalles.push(`El filtro zona_origen no puede superar los ${MAX_TEXTO} caracteres`);
+      } else if (zonaLimpia) {
+        filtros.zona_origen = zonaLimpia;
+      }
+    }
   }
 
   if (detalles.length > 0) {
@@ -125,6 +141,8 @@ function validarCamposComunesViaje(body, detalles) {
   }
   if (!zonaOrigen) {
     detalles.push('El campo zona_origen es obligatorio y debe ser texto no vacío');
+  } else if (zonaOrigen.length > MAX_TEXTO) {
+    detalles.push(`El campo zona_origen no puede superar los ${MAX_TEXTO} caracteres`);
   }
   if (!esEnteroPositivo(plazasTotales)) {
     detalles.push('El campo plazas_totales es obligatorio y debe ser un entero mayor o igual a 1');
