@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viajes compartidos por turnos</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <h1>Viajes compartidos por turnos</h1>
+      <p class="subtitulo">Gestión interna de carpooling para mañana, tarde y noche</p>
+      <nav class="navegacion" aria-label="Secciones principales">
+        <button type="button" class="tab activa" data-seccion="usuarios">Usuarios</button>
+        <button type="button" class="tab" data-seccion="viajes">Viajes</button>
+        <button type="button" class="tab" data-seccion="reservas">Reservas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="mensaje" class="mensaje oculto" role="alert" aria-live="polite">
+      <span id="mensaje-texto"></span>
+      <button type="button" id="mensaje-cerrar" class="btn-cerrar" aria-label="Cerrar mensaje">×</button>
+    </div>
+
+    <!-- Sección Usuarios -->
+    <section id="seccion-usuarios" class="seccion">
+      <div class="tarjeta">
+        <h2 id="titulo-form-usuario">Nuevo usuario</h2>
+        <form id="form-usuario" class="formulario">
+          <input type="hidden" id="usuario-id" />
+          <div class="campo">
+            <label for="usuario-nombre">Nombre</label>
+            <input type="text" id="usuario-nombre" maxlength="100" required />
+          </div>
+          <div class="campo">
+            <label for="usuario-email">Email</label>
+            <input type="email" id="usuario-email" maxlength="150" required />
+          </div>
+          <div class="campo">
+            <label for="usuario-zona">Zona</label>
+            <input type="text" id="usuario-zona" maxlength="100" required />
+          </div>
+          <div class="campo">
+            <label for="usuario-turno">Turno</label>
+            <select id="usuario-turno" required>
+              <option value="mañana">Mañana</option>
+              <option value="tarde">Tarde</option>
+              <option value="noche">Noche</option>
+            </select>
+          </div>
+          <div class="acciones-form">
+            <button type="submit" class="btn btn-primario" id="btn-guardar-usuario">Crear usuario</button>
+            <button type="button" class="btn btn-secundario oculto" id="btn-cancelar-usuario">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Listado de usuarios</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Zona</th>
+                <th>Turno</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-usuarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Viajes -->
+    <section id="seccion-viajes" class="seccion oculto">
+      <div class="tarjeta">
+        <h2 id="titulo-form-viaje">Nuevo viaje</h2>
+        <form id="form-viaje" class="formulario">
+          <input type="hidden" id="viaje-id" />
+          <div class="campo">
+            <label for="viaje-conductor">Conductor</label>
+            <select id="viaje-conductor" required></select>
+          </div>
+          <div class="campo">
+            <label for="viaje-fecha">Fecha</label>
+            <input type="date" id="viaje-fecha" required />
+          </div>
+          <div class="campo">
+            <label for="viaje-turno">Turno</label>
+            <select id="viaje-turno" required>
+              <option value="mañana">Mañana</option>
+              <option value="tarde">Tarde</option>
+              <option value="noche">Noche</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="viaje-zona">Zona de origen</label>
+            <input type="text" id="viaje-zona" maxlength="100" required />
+          </div>
+          <div class="campo">
+            <label for="viaje-plazas">Plazas totales</label>
+            <input type="number" id="viaje-plazas" min="1" step="1" required />
+          </div>
+          <div class="acciones-form">
+            <button type="submit" class="btn btn-primario" id="btn-guardar-viaje">Crear viaje</button>
+            <button type="button" class="btn btn-secundario oculto" id="btn-cancelar-viaje">Cancelar edición</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Buscar viajes</h2>
+        <form id="form-filtros-viajes" class="formulario filtros">
+          <div class="campo">
+            <label for="filtro-fecha">Fecha</label>
+            <input type="date" id="filtro-fecha" />
+          </div>
+          <div class="campo">
+            <label for="filtro-turno">Turno</label>
+            <select id="filtro-turno">
+              <option value="">Todos</option>
+              <option value="mañana">Mañana</option>
+              <option value="tarde">Tarde</option>
+              <option value="noche">Noche</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtro-zona">Zona de origen</label>
+            <input type="text" id="filtro-zona" maxlength="100" placeholder="Ej: Norte" />
+          </div>
+          <div class="acciones-form">
+            <button type="submit" class="btn btn-primario">Buscar</button>
+            <button type="button" class="btn btn-secundario" id="btn-limpiar-filtros">Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Listado de viajes</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Conductor</th>
+                <th>Fecha</th>
+                <th>Turno</th>
+                <th>Zona origen</th>
+                <th>Plazas (ocup./tot.)</th>
+                <th>Disponibles</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-viajes"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Reservas -->
+    <section id="seccion-reservas" class="seccion oculto">
+      <div class="tarjeta">
+        <h2 id="titulo-form-reserva">Nueva reserva</h2>
+        <form id="form-reserva" class="formulario">
+          <div class="campo">
+            <label for="reserva-viaje">Viaje</label>
+            <select id="reserva-viaje" required></select>
+          </div>
+          <div class="campo">
+            <label for="reserva-pasajero">Pasajero</label>
+            <select id="reserva-pasajero" required></select>
+          </div>
+          <div class="campo">
+            <label for="reserva-estado">Estado inicial</label>
+            <select id="reserva-estado" required>
+              <option value="pendiente">Pendiente</option>
+              <option value="aceptada">Aceptada</option>
+              <option value="rechazada">Rechazada</option>
+            </select>
+          </div>
+          <div class="acciones-form">
+            <button type="submit" class="btn btn-primario">Crear reserva</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Listado de reservas</h2>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Viaje</th>
+                <th>Pasajero</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-reservas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

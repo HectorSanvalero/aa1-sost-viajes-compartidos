@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f3f6f4;
+  color: #1f2933;
+  line-height: 1.5;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.cabecera {
+  background-color: #1b4332;
+  color: #ffffff;
+  padding: 1.5rem 0 0;
+  margin-bottom: 1.5rem;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subtitulo {
+  margin: 0.25rem 0 1rem;
+  color: #d8f3dc;
+  font-size: 0.95rem;
+}
+
+.navegacion {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab {
+  border: none;
+  background-color: transparent;
+  color: #d8f3dc;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+}
+
+.tab:hover {
+  background-color: #2d6a4f;
+  color: #ffffff;
+}
+
+.tab.activa {
+  background-color: #f3f6f4;
+  color: #1b4332;
+}
+
+.oculto {
+  display: none;
+}
+
+.mensaje {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.mensaje.oculto {
+  display: none;
+}
+
+.mensaje.exito {
+  background-color: #d8f3dc;
+  color: #1b4332;
+  border: 1px solid #95d5b2;
+}
+
+.mensaje.error {
+  background-color: #fde8e8;
+  color: #9b1c1c;
+  border: 1px solid #f8b4b4;
+}
+
+.btn-cerrar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  color: #1b4332;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3e4c59;
+}
+
+.campo input,
+.campo select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #cbd2d9;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  background-color: #ffffff;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: 2px solid #2d6a4f;
+  outline-offset: 1px;
+  border-color: #2d6a4f;
+}
+
+.campo select:disabled {
+  background-color: #e4e7eb;
+  color: #52606d;
+  cursor: not-allowed;
+}
+
+.acciones-form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-pequeno {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.btn-primario {
+  background-color: #2d6a4f;
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background-color: #1b4332;
+}
+
+.btn-secundario {
+  background-color: #e4e7eb;
+  color: #1f2933;
+}
+
+.btn-secundario:hover {
+  background-color: #cbd2d9;
+}
+
+.btn-aceptar {
+  background-color: #198754;
+  color: #ffffff;
+}
+
+.btn-aceptar:hover {
+  background-color: #146c43;
+}
+
+.btn-peligro {
+  background-color: #c81e1e;
+  color: #ffffff;
+}
+
+.btn-peligro:hover {
+  background-color: #9b1c1c;
+}
+
+.tabla-contenedor {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem 0.65rem;
+  border-bottom: 1px solid #e4e7eb;
+}
+
+th {
+  background-color: #f8faf9;
+  color: #3e4c59;
+  font-weight: 600;
+}
+
+.celda-acciones {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.celda-vacia {
+  text-align: center;
+  color: #616e7c;
+  font-style: italic;
+}
+
+.etiqueta {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.etiqueta-pendiente {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.etiqueta-aceptada {
+  background-color: #d8f3dc;
+  color: #1b4332;
+}
+
+.etiqueta-rechazada {
+  background-color: #fde8e8;
+  color: #9b1c1c;
+}
