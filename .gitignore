@@ -1,7 +1,7 @@
 node_modules/
-data/*.sqlite3
-data/*.sqlite3-*
-data/*.db
+# Ignora los ficheros de BD local pero mantiene la carpeta data/ (.gitkeep)
+data/*
+!data/.gitkeep
 coverage/
 .DS_Store
 Thumbs.db
