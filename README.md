@@ -157,4 +157,4 @@ Tras ejecutar `npm audit fix` sin `--force`, siguen quedando avisos en dependenc
 
 ## Desarrollo asistido con IA
 
-Este proyecto se ha desarrollado con la ayuda de **Antigravity** utilizando el modelo **Gemini Helium High**. Las conversaciones mantenidas durante el desarrollo se encuentran exportadas en la carpeta `docs/conversaciones/`.
+Este proyecto se ha desarrollado con la ayuda de **Antigravity** utilizando el modelo **Gemini Helium High**. Además, se ha utilizado **Claude** para revisar el código escrito y proponer ajustes en los prompts (qué modificar, añadir, borrar o cambiar). Las conversaciones mantenidas durante el desarrollo se encuentran exportadas en la carpeta `docs/conversaciones/`.

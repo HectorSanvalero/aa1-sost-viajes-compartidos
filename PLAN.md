@@ -325,19 +325,19 @@ Todos los endpoints tienen el prefijo `/api` y trabajan con JSON (`Content-Type:
 
 ## 8. Plan de ejecución paso a paso
 
-- [ ] **Paso 1:** Crear las dos *skills* en `.agents/skills/`: `normas-api/SKILL.md` (convenciones REST, validaciones y errores) y `revision-seguridad/SKILL.md` (checklist OWASP Top 10).
-- [ ] **Paso 2:** Inicializar `package.json`, `.gitignore` e instalar dependencias (`express`, `knex`, `sqlite3`) y de desarrollo (`jest`, `supertest`, `nodemon`).
-- [ ] **Paso 3:** Configurar `knexfile.js` (entornos `development` y `test` en `:memory:` con `pool: { min: 1, max: 1 }`, `useNullAsDefault: true` y `PRAGMA foreign_keys = ON`) y `src/db/knex.js`.
-- [ ] **Paso 4:** Crear la migración `001_create_tables.js` y el *seed* `001_initial_data.js`, añadir scripts en `package.json` (`start`, `dev`, `migrate`, `seed`, `test`) y probar migración + *seed* en desarrollo.
-- [ ] **Paso 5:** Crear utilidades y middlewares base: `AppError.js`, `validate.js`, `notFound.js` y `errorHandler.js`.
-- [ ] **Paso 6:** Implementar la capa completa de **usuarios** (`service`, `controller`, `routes`) siguiendo la *skill* `normas-api`.
-- [ ] **Paso 7:** Implementar la capa completa de **viajes** (`service`, `controller`, `routes`), con filtros opcionales en `GET`, cálculo de plazas y sin permitir cambiar `conductor_id` en `PUT`.
-- [ ] **Paso 8:** Implementar la capa completa de **reservas** (`service`, `controller`, `routes`) con las reglas de negocio y cambiando solo `estado` en `PUT`.
-- [ ] **Paso 9:** Crear `src/routes/index.js`, `src/app.js` (exportable sin arrancar el servidor) y `src/server.js` (puerto `3000` por defecto).
-- [ ] **Paso 10:** Pasar la revisión de seguridad del backend usando la *skill* `revision-seguridad` (OWASP Top 10) y corregir cualquier fallo encontrado.
-- [ ] **Paso 11:** Crear `tests/server.test.js` con Jest y Supertest (SQLite en memoria) probando todos los endpoints en casos correctos y casos de error, incluyendo todas las reglas de negocio.
-- [ ] **Paso 12:** Ejecutar `npm test` y corregir cualquier fallo hasta que todas las pruebas pasen.
-- [ ] **Paso 13:** Crear el frontend en `public/` (`index.html`, `styles.css`, `js/api.js` y `js/app.js`) conectado a `/api` mediante `fetch`, y comprobar la app en el navegador.
-- [ ] **Paso 14:** Guardar el resultado de la ejecución de los tests en `docs/tests/`.
-- [ ] **Paso 15:** Redactar `README.md` con instrucciones de instalación, migraciones, *seeds*, ejecución, pruebas y uso básico de la aplicación.
-- [ ] **Paso 16:** Exportar las conversaciones del proyecto a formato `.md` en `docs/conversaciones/` y hacer la comprobación final de todos los criterios del apartado 7.
+- [x] **Paso 1:** Crear las dos *skills* en `.agents/skills/`: `normas-api/SKILL.md` (convenciones REST, validaciones y errores) y `revision-seguridad/SKILL.md` (checklist OWASP Top 10).
+- [x] **Paso 2:** Inicializar `package.json`, `.gitignore` e instalar dependencias (`express`, `knex`, `sqlite3`) y de desarrollo (`jest`, `supertest`, `nodemon`).
+- [x] **Paso 3:** Configurar `knexfile.js` (entornos `development` y `test` en `:memory:` con `pool: { min: 1, max: 1 }`, `useNullAsDefault: true` y `PRAGMA foreign_keys = ON`) y `src/db/knex.js`.
+- [x] **Paso 4:** Crear la migración `001_create_tables.js` y el *seed* `001_initial_data.js`, añadir scripts en `package.json` (`start`, `dev`, `migrate`, `seed`, `test`) y probar migración + *seed* en desarrollo.
+- [x] **Paso 5:** Crear utilidades y middlewares base: `AppError.js`, `validate.js`, `notFound.js` y `errorHandler.js`.
+- [x] **Paso 6:** Implementar la capa completa de **usuarios** (`service`, `controller`, `routes`) siguiendo la *skill* `normas-api`.
+- [x] **Paso 7:** Implementar la capa completa de **viajes** (`service`, `controller`, `routes`), con filtros opcionales en `GET`, cálculo de plazas y sin permitir cambiar `conductor_id` en `PUT`.
+- [x] **Paso 8:** Implementar la capa completa de **reservas** (`service`, `controller`, `routes`) con las reglas de negocio y cambiando solo `estado` en `PUT`.
+- [x] **Paso 9:** Crear `src/routes/index.js`, `src/app.js` (exportable sin arrancar el servidor) y `src/server.js` (puerto `3000` por defecto).
+- [x] **Paso 10:** Pasar la revisión de seguridad del backend usando la *skill* `revision-seguridad` (OWASP Top 10) y corregir cualquier fallo encontrado.
+- [x] **Paso 11:** Crear `tests/server.test.js` con Jest y Supertest (SQLite en memoria) probando todos los endpoints en casos correctos y casos de error, incluyendo todas las reglas de negocio.
+- [x] **Paso 12:** Ejecutar `npm test` y corregir cualquier fallo hasta que todas las pruebas pasen.
+- [x] **Paso 13:** Crear el frontend en `public/` (`index.html`, `styles.css`, `js/api.js` y `js/app.js`) conectado a `/api` mediante `fetch`, y comprobar la app en el navegador.
+- [x] **Paso 14:** Guardar el resultado de la ejecución de los tests en `docs/tests/`.
+- [x] **Paso 15:** Redactar `README.md` con instrucciones de instalación, migraciones, *seeds*, ejecución, pruebas y uso básico de la aplicación.
+- [x] **Paso 16:** Exportar las conversaciones del proyecto a formato `.md` en `docs/conversaciones/` y hacer la comprobación final de todos los criterios del apartado 7.
